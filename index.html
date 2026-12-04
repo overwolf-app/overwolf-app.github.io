@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Overwolf Download | In-Game App Platform & Overlay for PC Gamers</title>
+
+<meta name="description" content="Download Overwolf for Windows. Free platform for in-game apps, overlays, game recording, and stat tracking. Supports hundreds of PC games.">
+
+<meta name="keywords" content="Overwolf, Overwolf Download, Overwolf App, In-Game Overlay, Game Apps Platform, Overwolf Client, Overwolf Windows, CurseForge Overwolf">
+
+<meta name="robots" content="index, follow">
+<meta name="author" content="Overwolf App">
+<meta name="theme-color" content="#0a0a14">
+<meta name="google-site-verification" content="X6CEKOWnezZ3pGUCFxZOVlL3Tksyxm17T8btWMQK3fQ" />
+
+<link rel="canonical" href="https://overwolf-app.github.io/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Overwolf Download for Windows">
+<meta property="og:description" content="Free platform for in-game apps, overlays, and game recording.">
+<meta property="og:url" content="https://overwolf-app.github.io/">
+<meta property="og:image" content="https://overwolf-app.github.io/preview.jpg">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Overwolf Download">
+<meta name="twitter:description" content="In-game app platform for PC gamers on Windows.">
+<meta name="twitter:image" content="https://overwolf-app.github.io/preview.jpg">
+
+<!-- Schema -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"Overwolf",
+  "applicationCategory":"GameApplication",
+  "operatingSystem":"Windows 10, Windows 11",
+  "description":"Overwolf is a free platform that allows gamers to install and run in-game apps, overlays, and recording tools for hundreds of PC games.",
+  "offers":{
+    "@type":"Offer",
+    "price":"0",
+    "priceCurrency":"USD"
+  },
+  "url":"https://overwolf-app.github.io/"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:#0a0a14;
+  color:#ffffff;
+  overflow-x:hidden;
+  line-height:1.8;
+}
+
+body::before{
+  content:'';
+  position:fixed;
+  width:700px;
+  height:700px;
+  background:radial-gradient(circle,#6366f135,transparent 70%);
+  top:-250px;
+  left:-250px;
+  z-index:-1;
+}
+
+body::after{
+  content:'';
+  position:fixed;
+  width:700px;
+  height:700px;
+  background:radial-gradient(circle,#8b5cf635,transparent 70%);
+  bottom:-250px;
+  right:-250px;
+  z-index:-1;
+}
+
+.container{
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:999;
+  backdrop-filter:blur(18px);
+  background:rgba(10,10,20,.8);
+  border-bottom:1px solid rgba(99,102,241,.15);
+}
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 0;
+}
+
+.logo{
+  font-size:1.8rem;
+  font-weight:900;
+  background:linear-gradient(to right,#818cf8,#a78bfa);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:28px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:#c7d2fe;
+  font-weight:500;
+  transition:.3s;
+}
+
+.nav-links a:hover{
+  color:#ffffff;
+}
+
+.download-btn{
+  background:linear-gradient(135deg,#4f46e5,#7c3aed);
+  padding:14px 24px;
+  border-radius:14px;
+  color:#fff !important;
+  font-weight:700;
+  box-shadow:0 10px 30px rgba(79,70,229,.35);
+}
+
+.hero{
+  min-height:95vh;
+  display:flex;
+  align-items:center;
+  text-align:center;
+  padding:100px 0;
+}
+
+.hero h1{
+  font-size:4.8rem;
+  line-height:1.05;
+  margin-bottom:25px;
+  font-weight:900;
+}
+
+.gradient{
+  background:linear-gradient(to right,#818cf8,#a78bfa);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+  max-width:950px;
+  margin:auto;
+  color:#cbd5e1;
+  font-size:1.15rem;
+}
+
+.hero-buttons{
+  margin-top:40px;
+  display:flex;
+  gap:18px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.btn{
+  padding:18px 32px;
+  border-radius:18px;
+  text-decoration:none;
+  font-weight:800;
+  transition:.3s;
+}
+
+.primary{
+  background:linear-gradient(135deg,#4f46e5,#7c3aed);
+  color:#fff;
+  box-shadow:0 20px 40px rgba(79,70,229,.35);
+}
+
+.secondary{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  color:#fff;
+}
+
+.btn:hover{
+  transform:translateY(-4px);
+}
+
+.stats{
+  margin-top:70px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.stat-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(99,102,241,.15);
+  border-radius:24px;
+  padding:35px;
+  backdrop-filter:blur(12px);
+  transition:.3s;
+}
+
+.stat-card:hover{
+  transform:translateY(-5px);
+  border-color:#6366f1;
+}
+
+.stat-card h3{
+  font-size:2rem;
+  margin-bottom:10px;
+  background:linear-gradient(to right,#818cf8,#a78bfa);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.stat-card p{
+  color:#94a3b8;
+  font-size:0.9rem;
+}
+
+section{
+  padding:100px 0;
+}
+
+.section-title{
+  text-align:center;
+  font-size:2.8rem;
+  margin-bottom:20px;
+  font-weight:900;
+}
+
+.section-sub{
+  text-align:center;
+  color:#cbd5e1;
+  max-width:900px;
+  margin:auto auto 60px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:24px;
+}
+
+.feature{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(99,102,241,.15);
+  border-radius:24px;
+  padding:35px;
+  transition:.3s;
+}
+
+.feature:hover{
+  transform:translateY(-5px);
+  border-color:#a78bfa;
+}
+
+.feature h3{
+  margin-bottom:18px;
+  font-size:1.35rem;
+  color:#c7d2fe;
+}
+
+.feature p{
+  color:#cbd5e1;
+}
+
+.steps{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:24px;
+}
+
+.step{
+  position:relative;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(99,102,241,.15);
+  border-radius:24px;
+  padding:35px;
+}
+
+.step span{
+  position:absolute;
+  top:15px;
+  right:20px;
+  font-size:3rem;
+  font-weight:900;
+  color:rgba(99,102,241,.15);
+}
+
+.step h3{
+  margin-bottom:12px;
+  font-size:1.1rem;
+  color:#c7d2fe;
+}
+
+.step p{
+  color:#cbd5e1;
+  font-size:0.95rem;
+}
+
+.faq{
+  max-width:900px;
+  margin:auto;
+}
+
+.faq-item{
+  margin-bottom:18px;
+  border-radius:18px;
+  overflow:hidden;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(99,102,241,.15);
+}
+
+.faq-question{
+  padding:24px;
+  cursor:pointer;
+  font-weight:700;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#c7d2fe;
+}
+
+.faq-answer{
+  max-height:0;
+  overflow:hidden;
+  transition:.4s;
+  padding:0 24px;
+  color:#cbd5e1;
+}
+
+.faq-item.active .faq-answer{
+  max-height:300px;
+  padding:0 24px 24px;
+}
+
+footer{
+  padding:50px 0;
+  border-top:1px solid rgba(99,102,241,.15);
+  text-align:center;
+  color:#64748b;
+}
+
+.sticky-download{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  z-index:999;
+}
+
+.sticky-download a{
+  text-decoration:none;
+  color:#fff;
+  font-weight:800;
+  padding:18px 28px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#4f46e5,#7c3aed);
+  display:inline-block;
+  box-shadow:0 15px 40px rgba(79,70,229,.35);
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.05);}
+  100%{transform:scale(1);}
+}
+
+@media(max-width:768px){
+
+  .hero h1{
+    font-size:3rem;
+  }
+
+  .nav-links{
+    display:none;
+  }
+
+  .section-title{
+    font-size:2rem;
+  }
+
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+
+<div class="container">
+
+<nav>
+
+<div class="logo">
+Overwolf
+</div>
+
+<div class="nav-links">
+
+<a href="#features">Features</a>
+<a href="#install">Install</a>
+<a href="#faq">FAQ</a>
+
+<a href="https://a777.lt/BnC6NF" class="download-btn">
+Download
+</a>
+
+</div>
+
+</nav>
+
+</div>
+
+</header>
+
+<section class="hero">
+
+<div class="container">
+
+<h1>
+Download <span class="gradient">Overwolf</span><br>
+For Windows
+</h1>
+
+<p>
+Overwolf is a free platform that lets PC gamers install and run in-game apps, overlays, and recording tools for hundreds of supported games. Instead of installing separate programs for stat tracking, game recording, or mod management, you install Overwolf once and then add apps from its Appstore. Popular apps like Outplayed, CurseForge, and various game-specific overlays all run on top of the Overwolf client. It is designed to be lightweight and to run in the background without affecting game performance. Overwolf is free to use, and the apps on its platform are also free, though some offer optional premium subscriptions.
+</p>
+
+<div class="hero-buttons">
+
+<a href="https://a777.lt/BnC6NF" class="btn primary">
+Download Overwolf
+</a>
+
+<a href="#features" class="btn secondary">
+Explore Features
+</a>
+
+</div>
+
+<div class="stats">
+
+<div class="stat-card">
+<h3>Free</h3>
+<p>Platform & Apps</p>
+</div>
+
+<div class="stat-card">
+<h3>Hundreds</h3>
+<p>Supported Games</p>
+</div>
+
+<div class="stat-card">
+<h3>Overlay</h3>
+<p>In-Game Apps</p>
+</div>
+
+<div class="stat-card">
+<h3>Windows</h3>
+<p>Windows 10 & 11 Support</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="features">
+
+<div class="container">
+
+<h2 class="section-title">
+Overwolf Features
+</h2>
+
+<p class="section-sub">
+Overwolf is not an app itself — it is the platform that runs other apps. Its value comes from the ecosystem of tools built on top of it, all accessible through one client.
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>In-Game App Platform</h3>
+
+<p>
+Overwolf provides a framework for developers to build apps that run inside your games as overlays. These apps can show live stats, track your performance, manage mods, or record your gameplay without requiring you to alt-tab or switch windows.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Overwolf Appstore</h3>
+
+<p>
+The Appstore is where you browse and install apps. You can filter by category (Capture & Stream, Game Stats, Mods, etc.) or by supported game. Once installed, apps launch automatically when you start a compatible game, and you can toggle them on or off with hotkeys.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Game Recording & Capture</h3>
+
+<p>
+Apps like Outplayed run on Overwolf and provide automatic highlight capture, full match recording, and clip editing. Overwolf itself includes global capture settings (default 720p at 30 FPS) that apps can use or override with their own settings.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Mod Management</h3>
+
+<p>
+CurseForge, one of the largest mod repositories for games like Minecraft and World of Warcraft, runs through the Overwolf platform. This means Overwolf can serve as a single launcher for both your mods and your in-game tools.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Performance Tracking</h3>
+
+<p>
+Several apps on the platform provide FPS monitoring, ping display, and performance overlays. These tools let you see how your system is handling a game without needing separate benchmarking software.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Lightweight Background Operation</h3>
+
+<p>
+Overwolf is designed to run in the background while you game without harming FPS or causing performance issues. It uses telemetry and overlay APIs that are optimized to stay out of the way of the game itself.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+What Is Overwolf?
+</h2>
+
+<p class="section-sub">
+Overwolf is a platform, not a game or a single-purpose tool. It is the client that installs and runs in-game apps. Understanding this distinction matters because installing Overwolf alone does not give you recording or stats — you need to add the specific apps you want from the Appstore.
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Platform, Not a Standalone App</h3>
+
+<p>
+When you download Overwolf, you get the client and the Appstore. To record gameplay, you install Outplayed. To manage mods, you install CurseForge. The platform handles the infrastructure; the apps provide the features.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Free with Optional Subscriptions</h3>
+
+<p>
+Overwolf itself is free. Apps on the platform are also free, though some offer premium subscriptions for additional features. The platform is monetized through ads displayed within apps, not through charging users for the core experience.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Windows Only</h3>
+
+<p>
+Overwolf requires Windows 10 or Windows 11 (64-bit). It does not support macOS or Linux. Minimum requirements include .NET Framework 4.8, 8 GB of RAM, and 350 MB of free disk space on the C: drive.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="install">
+
+<div class="container">
+
+<h2 class="section-title">
+How To Install Overwolf
+</h2>
+
+<p class="section-sub">
+Installation is straightforward. After installing Overwolf, you browse the Appstore to add the specific apps you want.
+</p>
+
+<div class="steps">
+
+<div class="step">
+
+<span>1</span>
+
+<h3>Download the Installer</h3>
+
+<p>
+Download Overwolf from the official website. The installer is small, around 1.3 MB, and downloads the rest of the client during setup.
+</p>
+
+</div>
+
+<div class="step">
+
+<span>2</span>
+
+<h3>Run the Installer</h3>
+
+<p>
+Run the downloaded file and follow the on-screen prompts. Overwolf will install to your C: drive by default. It is recommended to keep it on C: for best compatibility with apps.
+</p>
+
+</div>
+
+<div class="step">
+
+<span>3</span>
+
+<h3>Create or Sign In to an Account</h3>
+
+<p>
+You can sign in with Google, Discord, Twitch, or create a new Overwolf account. An account lets you rate apps, leave feedback, and manage subscriptions.
+</p>
+
+</div>
+
+<div class="step">
+
+<span>4</span>
+
+<h3>Browse the Appstore</h3>
+
+<p>
+Open the Appstore from the Overwolf dock or by right-clicking the taskbar icon. Browse by category or game, and click Install on any app you want. Installed apps will launch automatically when you start a compatible game.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+Why Gamers Use Overwolf
+</h2>
+
+<p class="section-sub">
+Overwolf has become a standard tool for PC gamers because it consolidates multiple game-enhancement functions into one platform, and because the apps built on it are genuinely useful.
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>One Client, Many Tools</h3>
+
+<p>
+Instead of installing separate programs for recording, mod management, and stat tracking, you install Overwolf once and add apps as needed. The client handles updates, launches apps automatically with games, and provides a consistent overlay interface.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>CurseForge Integration</h3>
+
+<p>
+CurseForge runs on Overwolf. If you play modded Minecraft or World of Warcraft, Overwolf is effectively required to use CurseForge. This alone makes it a necessary install for many PC gamers.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Wide Game Support</h3>
+
+<p>
+Overwolf supports hundreds of games, from competitive shooters to MMOs and sandbox games. The platform is constantly adding support for new titles, so the apps you use are likely to work across multiple games you play.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+Common Overwolf Considerations
+</h2>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Background Resource Usage</h3>
+
+<p>
+Overwolf runs in the background while you game. While it is designed to be lightweight, some users report noticeable resource usage depending on which apps are running. If you only need one specific app, consider whether a standalone alternative exists.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Account Requirement</h3>
+
+<p>
+Some apps on the platform require their own accounts in addition to an Overwolf account. For example, Outplayed requires an Outplayed account. This adds a minor setup step but is standard for apps that sync data or host content.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Windows Only</h3>
+
+<p>
+Overwolf does not support macOS or Linux. If you game on those platforms, you will need alternative tools for recording, mod management, and stat tracking.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+Is Overwolf Safe?
+</h2>
+
+<p class="section-sub">
+Overwolf is a legitimate platform from a well-known company. It is widely used, has a public Appstore, and is the foundation for major tools like CurseForge and Outplayed.
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Established Company</h3>
+
+<p>
+Overwolf is a well-established company in the gaming software space. It operates the Overwolf Appstore, CurseForge, and Tebex, and is trusted by millions of players and developers. It is not an anonymous or fly-by-night operation.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>App Review Process</h3>
+
+<p>
+Overwolf states that apps are reviewed before being uploaded to the Appstore to ensure they function properly, are safe to use, and do not contain inappropriate content. This is not a guarantee, but it adds a layer of oversight compared to downloading random executables.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Official Sources Only</h3>
+
+<p>
+Download Overwolf from the official website. Third-party download sites may bundle unwanted software or distribute outdated versions. The official installer is the safest source.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="faq">
+
+<div class="container">
+
+<h2 class="section-title">
+Frequently Asked Questions
+</h2>
+
+<div class="faq">
+
+<div class="faq-item">
+
+<div class="faq-question">
+Is Overwolf free?
+<span>+</span>
+</div>
+
+<div class="faq-answer">
+Yes. Overwolf itself is free to download and use. Apps on the platform are also free, though some offer optional premium subscriptions for additional features. The platform is monetized through ads displayed within apps.
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-question">
+Do I need Overwolf to use Outplayed?
+<span>+</span>
+</div>
+
+<div class="faq-answer">
+Yes. Outplayed is an app that runs on the Overwolf platform. Installing Outplayed also installs the Overwolf client, which provides the game-event detection and overlay infrastructure that Outplayed relies on.
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-question">
+Does Overwolf work on Mac or Linux?
+<span>+</span>
+</div>
+
+<div class="faq-answer">
+No. Overwolf requires Windows 10 or Windows 11 (64-bit). It does not support macOS, Linux, or mobile devices.
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-question">
+What are the system requirements?
+<span>+</span>
+</div>
+
+<div class="faq-answer">
+Overwolf requires Windows 10 or Windows 11 (64-bit), .NET Framework 4.8, a quad-core CPU (Intel i3/i5/i7 Gen7+ or AMD Ryzen Gen1+ recommended), at least 8 GB of RAM (16 GB recommended), and 350 MB of free disk space on the C: drive.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+Disclaimer
+</h2>
+
+<div class="feature" style="max-width:1000px;margin:auto;">
+
+<p>
+Overwolf is a product developed by Overwolf Ltd. This website is an informational resource and is not the official Overwolf website. For official downloads, documentation, and support, visit overwolf.com.
+</p>
+
+<br>
+
+<p>
+Overwolf is a platform for in-game apps. The apps available on the platform are developed by third parties, and their features, safety, and terms of service are the responsibility of their respective developers. Users are responsible for how they use Overwolf and any apps installed through it.
+</p>
+
+<br>
+
+<p>
+The information provided on this website is for informational purposes only. Features, system requirements, and app availability may change without notice. Always verify current details on the official Overwolf website.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<div class="container">
+
+<p>
+© 2026 Overwolf App Guide. Independent resource. Not affiliated with Overwolf Ltd.
+</p>
+
+</div>
+
+</footer>
+
+<div class="sticky-download">
+
+<a href="https://a777.lt/BnC6NF">
+Download Overwolf
+</a>
+
+</div>
+
+<script>
+
+const faqItems = document.querySelectorAll('.faq-item');
+
+faqItems.forEach(item => {
+
+item.addEventListener('click', () => {
+
+item.classList.toggle('active');
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
